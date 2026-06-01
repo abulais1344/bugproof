@@ -11,6 +11,7 @@
     --white: #f5f2ec;
     --red: #ff3b2f;
     --red-dim: #cc2e24;
+    --green: #00ff88;
     --gray: #1a1a1a;
     --gray-mid: #2e2e2e;
     --gray-text: #888;
@@ -80,6 +81,7 @@
     padding: 10px 22px;
     text-decoration: none;
     transition: background 0.2s;
+    white-space: nowrap;
   }
   nav a.cta-nav:hover { background: var(--red); color: var(--white); }
 
@@ -310,6 +312,74 @@
     background: var(--gray-mid);
   }
 
+  /* AI Product Testing */
+  .ai-testing-section {
+    padding: 100px 48px;
+    background: var(--black);
+  }
+  .ai-testing-section .section-label {
+    color: var(--green);
+  }
+  .ai-testing-section .section-label::after {
+    background: var(--green);
+  }
+  .ai-testing-section h2 {
+    margin-bottom: 24px;
+  }
+  .ai-testing-desc {
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--gray-text);
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+  .ai-testing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--gray-mid);
+    border: 1px solid var(--gray-mid);
+  }
+  .ai-card {
+    background: var(--black);
+    padding: 40px 36px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .ai-card:hover { background: var(--gray); }
+  .ai-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--green);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .ai-card:hover::before { transform: scaleX(1); }
+  .ai-card-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .ai-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .ai-card p {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gray-text);
+    line-height: 1.7;
+  }
+
   /* Pricing */
   .pricing-grid {
     display: grid;
@@ -396,10 +466,8 @@
     border-color: var(--red);
   }
 
-  /* Testimonial / social proof */
+  /* Stats / social proof */
   .proof {
-    background: var(--gray);
-    padding: 80px 48px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1px;
@@ -499,11 +567,32 @@
 
   @media (max-width: 768px) {
     nav { padding: 20px 24px; }
-    .hero, .section, .process { padding-left: 24px; padding-right: 24px; }
-    .proof { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .hero, .section, .process, .ai-testing-section { padding-left: 24px; padding-right: 24px; }
     .step-line { display: none; }
     .cta-banner { padding: 80px 24px; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  }
+
+  @media (max-width: 480px) {
+    nav { padding: 14px 16px; }
+    .logo { font-size: 11px; }
+    nav a.cta-nav { font-size: 10px; padding: 8px 12px; letter-spacing: 0.05em; }
+    .hero { padding: 96px 20px 56px; }
+    .hero h1 { font-size: clamp(36px, 11vw, 52px); }
+    .hero-actions { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .hero-price { align-self: auto; }
+    .section, .process, .ai-testing-section { padding: 48px 20px; }
+    .section h2 { margin-bottom: 32px; }
+    .section-label { margin-bottom: 24px; }
+    .deliverables { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 32px; margin-top: 32px; }
+    .ai-testing-grid { grid-template-columns: 1fr; }
+    .ai-testing-desc { margin-bottom: 32px; }
+    .proof { grid-template-columns: 1fr 1fr; }
+    .proof-stat { padding: 36px 20px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .cta-banner { padding: 60px 20px; }
+    footer { padding: 24px 20px; }
   }
 </style>
 </head>
@@ -515,7 +604,7 @@
 <!-- Nav -->
 <nav>
   <a href="#" class="logo"><span>//</span> bugproof</a>
-  <a href="#pricing" class="cta-nav">GET AUDIT — $299</a>
+  <a href="#pricing" class="cta-nav">GET AUDIT — $49</a>
 </nav>
 
 <!-- Hero -->
@@ -527,7 +616,7 @@
   <p class="hero-sub">A manual QA engineer audits your entire website and delivers a detailed bug report in 48 hours. No fluff. Just every issue that's costing you users.</p>
   <div class="hero-actions">
     <a href="#pricing" class="btn-primary">GET YOUR AUDIT →</a>
-    <p class="hero-price">From <strong>$299</strong> · Delivered in 48hrs</p>
+    <p class="hero-price">From <strong>$49</strong> · Delivered in 48hrs</p>
   </div>
 </section>
 
@@ -620,6 +709,35 @@
   </div>
 </section>
 
+<!-- AI Product Testing -->
+<section class="section ai-testing-section">
+  <p class="section-label reveal">// AI Product Testing</p>
+  <h2 class="reveal">We test AI products too.</h2>
+  <p class="ai-testing-desc reveal">Building a chatbot, AI copilot, or LLM-powered tool? We test the full user experience — not just the UI.</p>
+  <div class="ai-testing-grid">
+    <div class="ai-card reveal">
+      <p class="ai-card-tag">01</p>
+      <h3>AI Chatbots</h3>
+      <p>Test conversation flows, edge cases, fallback handling and broken responses</p>
+    </div>
+    <div class="ai-card reveal">
+      <p class="ai-card-tag">02</p>
+      <h3>LLM Interfaces</h3>
+      <p>Prompt input testing, response rendering, streaming issues and error states</p>
+    </div>
+    <div class="ai-card reveal">
+      <p class="ai-card-tag">03</p>
+      <h3>AI Copilots</h3>
+      <p>End-to-end workflow testing for AI-assisted tools and productivity apps</p>
+    </div>
+    <div class="ai-card reveal">
+      <p class="ai-card-tag">04</p>
+      <h3>Prompt Flows & RAG</h3>
+      <p>Test retrieval accuracy, context handling, and output consistency</p>
+    </div>
+  </div>
+</section>
+
 <!-- Stats -->
 <div class="proof">
   <div class="proof-stat reveal">
@@ -639,7 +757,7 @@
   <div class="pricing-grid">
     <div class="price-card reveal">
       <p class="price-name">Starter Audit</p>
-      <div class="price-amount">$299</div>
+      <div class="price-amount">$49</div>
       <p class="price-period">one-time payment</p>
       <ul class="price-features">
         <li>Up to 10 pages audited</li>
@@ -654,7 +772,7 @@
     <div class="price-card featured reveal">
       <div class="featured-badge">Most Popular</div>
       <p class="price-name">Full Site Audit</p>
-      <div class="price-amount">$799</div>
+      <div class="price-amount">$149</div>
       <p class="price-period">one-time payment</p>
       <ul class="price-features">
         <li>Unlimited pages</li>
@@ -668,7 +786,7 @@
     </div>
     <div class="price-card reveal">
       <p class="price-name">Monthly Retainer</p>
-      <div class="price-amount">$1.5k</div>
+      <div class="price-amount">$299</div>
       <p class="price-period">per month, cancel anytime</p>
       <ul class="price-features">
         <li>Unlimited QA requests</li>
@@ -687,7 +805,7 @@
 <section class="cta-banner">
   <h2 class="reveal">Stop shipping<br>broken software.</h2>
   <p class="reveal">Get a full bug report in 48 hours — or your money back.</p>
-  <a href="mailto:hello@bugproof.co?subject=Bug Audit Request" class="btn-primary reveal">ORDER YOUR AUDIT — $299 →</a>
+  <a href="mailto:hello@bugproof.co?subject=Bug Audit Request" class="btn-primary reveal">ORDER YOUR AUDIT — $49 →</a>
 </section>
 
 <!-- Footer -->
